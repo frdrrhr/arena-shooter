@@ -78,3 +78,5 @@ Dependencies point inwards: the engine knows nothing about networking, and `Room
 See [GLOSSARY.md](GLOSSARY.md) for terms and [docs/adr](docs/adr) for design decisions.
 
 Out of scope for v1: accounts, persistence, reconnecting, touch/gamepad controls, HTTPS and authentication beyond the room token (it is meant for local/LAN use).
+
+Assisted by GitHub Copilot (Claude Sonnent 5.5)
