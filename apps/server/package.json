@@ -1,0 +1,23 @@
+{
+  "name": "@arena/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\""
+  },
+  "dependencies": {
+    "@arena/engine": "*",
+    "@arena/shared": "*",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.7",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "ajv": "^8.20.0",
+    "ws": "^8.23.1",
+    "yaml": "^2.9.1"
+  }
+}

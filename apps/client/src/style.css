@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #12141a;
+  color: #e8eaf0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 20rem;
+  padding: 2rem;
+  border-radius: 12px;
+  background: #1c2029;
+}
+
+h1 {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #3a4152;
+  border-radius: 6px;
+  background: #12141a;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: #3b6cf6;
+  border-color: #3b6cf6;
+}
+
+#code {
+  flex: 1;
+  text-transform: uppercase;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.error {
+  min-height: 1.2em;
+  margin: 0;
+  color: #ff7b7b;
+}
+
+#game {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+canvas {
+  width: min(100vw - 2rem, 800px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 2px solid #3a4152;
+  border-radius: 8px;
+  background: #0b0d12;
+  cursor: crosshair;
+}
+
+#banner {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: #8a90a2;
+}
+
+#scoreboard {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000a;
+}
+
+#scoreboard .dialog {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  background: #1c2029;
+}
+
+#scoreboard h2 {
+  margin: 0;
+}
+
+#scoreboard table {
+  min-width: 28rem;
+  border-collapse: collapse;
+}
+
+#scoreboard th,
+#scoreboard td {
+  padding: 0.4rem 0.8rem;
+  text-align: right;
+}
+
+#scoreboard th:nth-child(2),
+#scoreboard td:nth-child(2) {
+  text-align: left;
+}
+
+#scoreboard tr.winner {
+  background: #3b6cf633;
+  font-weight: 600;
+}
+
+#scoreboard tr.me td:nth-child(2)::after {
+  content: ' (you)';
+  color: #8a90a2;
+  font-weight: normal;
+}

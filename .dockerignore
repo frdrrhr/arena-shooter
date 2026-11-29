@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+.git
+.github
+.scratch
+.agents
+docs
+coverage
+test-results
+playwright-report
+*.log
+.env

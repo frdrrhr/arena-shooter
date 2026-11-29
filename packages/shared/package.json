@@ -1,0 +1,17 @@
+{
+  "name": "@arena/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "gen:asyncapi": "tsx scripts/gen-asyncapi.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

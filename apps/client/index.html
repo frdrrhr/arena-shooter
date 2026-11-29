@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena shooter</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home" class="panel">
+      <h1>Arena shooter</h1>
+      <label>Your name <input id="name" maxlength="16" autocomplete="nickname" /></label>
+      <div class="row">
+        <button id="create">Create room</button>
+      </div>
+      <div class="row">
+        <input id="code" maxlength="4" placeholder="Room code" autocapitalize="characters" />
+        <button id="join">Join room</button>
+      </div>
+      <p id="home-error" class="error" role="alert"></p>
+    </main>
+
+    <main id="lobby" class="panel" hidden>
+      <h1>Room <span id="lobby-code"></span></h1>
+      <ul id="players"></ul>
+      <div id="host-controls" class="row">
+        <button id="start">Start round</button>
+        <button id="start-bots">Start with bots</button>
+      </div>
+      <p id="lobby-status"></p>
+    </main>
+
+    <main id="game" hidden>
+      <canvas id="canvas" width="800" height="600"></canvas>
+      <p id="banner" role="status"></p>
+      <p class="hint">Move: WASD / arrows · Aim: mouse · Shoot: click</p>
+    </main>
+
+    <div id="scoreboard" role="dialog" aria-modal="true" aria-labelledby="scoreboard-title" hidden>
+      <div class="dialog">
+        <h2 id="scoreboard-title">Scoreboard</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Shots fired</th>
+              <th>Shots hit</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+        <button id="scoreboard-close">Close</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

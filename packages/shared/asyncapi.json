@@ -1,0 +1,475 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Arena shooter WebSocket API",
+    "version": "1.0.0",
+    "description": "Connect to /ws?room=<code>&token=<token> using the token returned by the REST API."
+  },
+  "channels": {
+    "game": {
+      "address": "/ws",
+      "messages": {
+        "input": {
+          "$ref": "#/components/messages/input"
+        },
+        "start": {
+          "$ref": "#/components/messages/start"
+        },
+        "lobby": {
+          "$ref": "#/components/messages/lobby"
+        },
+        "roundStarted": {
+          "$ref": "#/components/messages/roundStarted"
+        },
+        "roundOver": {
+          "$ref": "#/components/messages/roundOver"
+        },
+        "snapshot": {
+          "$ref": "#/components/messages/snapshot"
+        },
+        "error": {
+          "$ref": "#/components/messages/error"
+        }
+      }
+    }
+  },
+  "operations": {
+    "sendToServer": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/game"
+      },
+      "messages": [
+        {
+          "$ref": "#/components/messages/input"
+        },
+        {
+          "$ref": "#/components/messages/start"
+        }
+      ]
+    },
+    "receiveFromServer": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/game"
+      },
+      "messages": [
+        {
+          "$ref": "#/components/messages/lobby"
+        },
+        {
+          "$ref": "#/components/messages/roundStarted"
+        },
+        {
+          "$ref": "#/components/messages/snapshot"
+        },
+        {
+          "$ref": "#/components/messages/roundOver"
+        },
+        {
+          "$ref": "#/components/messages/error"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "input": {
+        "name": "input",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "input"
+            },
+            "up": {
+              "type": "boolean"
+            },
+            "down": {
+              "type": "boolean"
+            },
+            "left": {
+              "type": "boolean"
+            },
+            "right": {
+              "type": "boolean"
+            },
+            "aim": {
+              "type": "number"
+            },
+            "shoot": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "up",
+            "down",
+            "left",
+            "right",
+            "aim",
+            "shoot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "start": {
+        "name": "start",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "start"
+            },
+            "fillBots": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "fillBots"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "lobby": {
+        "name": "lobby",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "lobby"
+            },
+            "you": {
+              "type": "string"
+            },
+            "room": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$"
+                },
+                "phase": {
+                  "type": "string",
+                  "enum": [
+                    "lobby",
+                    "playing"
+                  ]
+                },
+                "hostId": {
+                  "type": "string"
+                },
+                "maxPlayers": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "players": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "isBot": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "isBot"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "phase",
+                "hostId",
+                "maxPlayers",
+                "players"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "you",
+            "room"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "roundStarted": {
+        "name": "roundStarted",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "roundStarted"
+            },
+            "arena": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            "playerRadius": {
+              "type": "number"
+            },
+            "bulletRadius": {
+              "type": "number"
+            },
+            "maxHealth": {
+              "type": "number"
+            },
+            "obstacles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "arena",
+            "playerRadius",
+            "bulletRadius",
+            "maxHealth",
+            "obstacles"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "roundOver": {
+        "name": "roundOver",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "roundOver"
+            },
+            "winnerId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scores": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "shotsFired": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "shotsHit": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "shotsFired",
+                  "shotsHit"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "winnerId",
+            "scores"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "snapshot": {
+        "name": "snapshot",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "snapshot"
+            },
+            "tick": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "playing",
+                "finished"
+              ]
+            },
+            "winnerId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "aim": {
+                    "type": "number"
+                  },
+                  "health": {
+                    "type": "number"
+                  },
+                  "alive": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "x",
+                  "y",
+                  "aim",
+                  "health",
+                  "alive"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "bullets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "tick",
+            "phase",
+            "winnerId",
+            "players",
+            "bullets"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "error": {
+        "name": "error",
+        "payload": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "error"
+            },
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

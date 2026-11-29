@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+package-lock.json
+.agents
+.github
+.scratch
+docs/agents
+packages/shared/asyncapi.json
